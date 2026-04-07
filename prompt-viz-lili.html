@@ -1,392 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lili — Coach</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Viz — Friendly Coach</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --color-blue-light: #45A6B9;
+      --color-blue:       #247E8D;
+      --color-blue-dark:  #195D67;
+      --color-red-light:  #E57472;
+      --color-creme:      #F6F6F6;
+      --color-anthracite: #404955;
+      --color-grey-xl:    #EEEEEE;
+      --color-grey-l:     #BABABA;
+      --color-grey-m:     #858484;
+      --color-grey-d:     #424242;
+      --radius-md:        8px;
+      --radius-pill:      9999px;
+      --shadow-sm:        0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md:        0 4px 12px rgba(0,0,0,0.10);
+    }
 
-        :root {
-            --color-blue-light: #45A6B9;
-            --color-blue: #247E8D;
-            --color-blue-dark: #195D67;
-            --color-red-light: #E57472;
-            --color-creme: #F6F6F6;
-            --color-anthracite: #404955;
-            --color-grey-xl: #EEEEEE;
-            --color-grey-l: #BABABA;
-            --color-grey-m: #858484;
-            --color-grey-d: #424242;
-            --radius-md: 8px;
-            --radius-pill: 9999px;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-            --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
-        }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            background-color: var(--color-creme);
-            font-family: 'Inter', sans-serif;
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--color-grey-d);
-        }
+    body {
+      background: var(--color-creme);
+      font-family: 'Inter', sans-serif;
+      color: var(--color-grey-d);
+      font-size: 14px;
+      line-height: 1.7;
+    }
 
-        .gradient-stripe {
-            height: 6px;
-            background: linear-gradient(135deg, #45A6B9 0%, #E57472 100%);
-            width: 100%;
-        }
+    /* ── Gradient stripe ── */
+    .top-stripe {
+      height: 6px;
+      background: linear-gradient(135deg, #45A6B9 0%, #E57472 100%);
+    }
 
-        .container {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
+    /* ── Page wrapper ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
 
-        .header {
-            margin-bottom: 2rem;
-        }
+    /* ── Header ── */
+    .header { margin-bottom: 1.75rem; }
+    .header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      color: var(--color-blue-dark);
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+    }
+    .header .subtitle {
+      font-size: 14px;
+      color: var(--color-grey-m);
+      font-weight: 400;
+    }
 
-        .page-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--color-blue-dark);
-            margin-bottom: 0.5rem;
-        }
+    /* ── Legend bar ── */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      padding: 0.85rem 1.1rem;
+      background: #fff;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-grey-d);
+    }
+    .legend-chip {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
 
-        .page-subtitle {
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            font-weight: 400;
-            color: var(--color-grey-m);
-            margin-bottom: 0.25rem;
-        }
+    /* ── Cards ── */
+    .card {
+      border-radius: var(--radius-md);
+      border-left: 4px solid;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
 
-        .page-wordcount {
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            font-weight: 400;
-            color: var(--color-grey-m);
-        }
+    /* ROLE — Anthracite */
+    .card-role {
+      border-color: var(--color-anthracite);
+      background: #ECEEF0;
+    }
+    /* CONTEXT — Grey */
+    .card-context {
+      border-color: var(--color-grey-l);
+      background: var(--color-grey-xl);
+    }
+    /* DISCUSSION STEPS — Blue */
+    .card-steps {
+      border-color: var(--color-blue-light);
+      background: #EBF7F9;
+    }
+    /* KNOWLEDGE BASE — Red */
+    .card-knowledge {
+      border-color: var(--color-red-light);
+      background: #FDF1F1;
+    }
+    /* DO & DON'T — Crème */
+    .card-dodont {
+      border-color: var(--color-grey-l);
+      background: #F6F6F6;
+      border: 1px solid var(--color-grey-l);
+      border-left: 4px solid var(--color-grey-l);
+    }
 
-        .legend {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--color-grey-xl);
-        }
+    /* ── Badge / pill ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    .badge-role      { background: var(--color-anthracite); }
+    .badge-context   { background: var(--color-grey-m); }
+    .badge-steps     { background: var(--color-blue-light); }
+    .badge-knowledge { background: var(--color-red-light); }
+    .badge-dodont    { background: var(--color-grey-m); }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--color-grey-d);
-        }
+    /* ── Icons via CSS mask ── */
+    .icon {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+    /* fa-solid fa-robot */
+    .icon-robot {
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'%3E%3Cpath d='M320 0c17.7 0 32 14.3 32 32V96H472c39.8 0 72 32.2 72 72V440c0 39.8-32.2 72-72 72H168c-39.8 0-72-32.2-72-72V168c0-39.8 32.2-72 72-72H288V32c0-17.7 14.3-32 32-32zM208 352a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm192 0a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM208 256h224c8.8 0 16-7.2 16-16s-7.2-16-16-16H208c-8.8 0-16 7.2-16 16s7.2 16 16 16zM560 192h-16v128h16c26.5 0 48-21.5 48-48V240c0-26.5-21.5-48-48-48zM80 240v32c0 26.5 21.5 48 48 48H144V192H128c-26.5 0-48 21.5-48 48z'/%3E%3C/svg%3E") no-repeat center;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'%3E%3Cpath d='M320 0c17.7 0 32 14.3 32 32V96H472c39.8 0 72 32.2 72 72V440c0 39.8-32.2 72-72 72H168c-39.8 0-72-32.2-72-72V168c0-39.8 32.2-72 72-72H288V32c0-17.7 14.3-32 32-32zM208 352a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm192 0a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM208 256h224c8.8 0 16-7.2 16-16s-7.2-16-16-16H208c-8.8 0-16 7.2-16 16s7.2 16 16 16zM560 192h-16v128h16c26.5 0 48-21.5 48-48V240c0-26.5-21.5-48-48-48zM80 240v32c0 26.5 21.5 48 48 48H144V192H128c-26.5 0-48 21.5-48 48z'/%3E%3C/svg%3E") no-repeat center;
+      mask-size: contain;
+    }
+    /* fa-solid fa-circle-info */
+    .icon-info {
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z'/%3E%3C/svg%3E") no-repeat center;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z'/%3E%3C/svg%3E") no-repeat center;
+      mask-size: contain;
+    }
+    /* fa-solid fa-list-ol */
+    .icon-steps {
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M24 56c0-13.3 10.7-24 24-24H80c13.3 0 24 10.7 24 24V176h16c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-13.3 0-24-10.7-24-24s10.7-24 24-24H56V80H48C34.7 80 24 69.3 24 56zM86.7 341.2c-6.5-7.4-18.3-6.9-24 1.2L51.5 357c-7.7 10.8-22.7 13.3-33.5 5.6s-13.3-22.7-5.6-33.5l11.1-15.6c23.7-33.2 72.3-35.6 99.2-4.9c21.3 24.4 20.8 60.9-1.1 84.7L86.8 432H128c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7 .2-24.1l72.4-104.6c5.9-8.5 5.5-20.1-.9-27.9zM192 128c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H224c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H224c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H224c-17.7 0-32-14.3-32-32z'/%3E%3C/svg%3E") no-repeat center;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M24 56c0-13.3 10.7-24 24-24H80c13.3 0 24 10.7 24 24V176h16c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-13.3 0-24-10.7-24-24s10.7-24 24-24H56V80H48C34.7 80 24 69.3 24 56zM86.7 341.2c-6.5-7.4-18.3-6.9-24 1.2L51.5 357c-7.7 10.8-22.7 13.3-33.5 5.6s-13.3-22.7-5.6-33.5l11.1-15.6c23.7-33.2 72.3-35.6 99.2-4.9c21.3 24.4 20.8 60.9-1.1 84.7L86.8 432H128c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7 .2-24.1l72.4-104.6c5.9-8.5 5.5-20.1-.9-27.9zM192 128c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H224c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H224c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H224c-17.7 0-32-14.3-32-32z'/%3E%3C/svg%3E") no-repeat center;
+      mask-size: contain;
+    }
+    /* fa-solid fa-book-open */
+    .icon-book {
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath d='M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 45.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z'/%3E%3C/svg%3E") no-repeat center;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath d='M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 45.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z'/%3E%3C/svg%3E") no-repeat center;
+      mask-size: contain;
+    }
+    /* fa-solid fa-triangle-exclamation */
+    .icon-warning {
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z'/%3E%3C/svg%3E") no-repeat center;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z'/%3E%3C/svg%3E") no-repeat center;
+      mask-size: contain;
+    }
 
-        .legend-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 3px;
-            flex-shrink: 0;
-        }
+    /* ── Card content typography ── */
+    .card-content {
+      font-size: 14px;
+      color: var(--color-grey-d);
+      line-height: 1.75;
+    }
+    .card-content p { margin-bottom: 0.55rem; }
+    .card-content p:last-child { margin-bottom: 0; }
+    .card-content ol,
+    .card-content ul {
+      padding-left: 1.4rem;
+      margin-bottom: 0.55rem;
+    }
+    .card-content li { margin-bottom: 0.3rem; }
+    .card-content strong {
+      font-weight: 600;
+      color: var(--color-grey-d);
+    }
 
-        .card {
-            background: white;
-            border-radius: var(--radius-md);
-            border-left: 4px solid;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow-sm);
-        }
-
-        /* Context card */
-        .card.context {
-            border-left-color: var(--color-grey-l);
-            background-color: var(--color-grey-xl);
-        }
-
-        /* Role card */
-        .card.role {
-            border-left-color: var(--color-anthracite);
-            background-color: #ECEEF0;
-        }
-
-        /* Conversation Steps card */
-        .card.steps {
-            border-left-color: var(--color-blue-light);
-            background-color: #EBF7F9;
-        }
-
-        /* Knowledge Base card */
-        .card.knowledge {
-            border-left-color: var(--color-red-light);
-            background-color: #FDF1F1;
-        }
-
-        /* Do and Don't card */
-        .card.do-dont {
-            border-left-color: var(--color-grey-l);
-            background-color: var(--color-creme);
-        }
-
-        .card-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.375rem 0.875rem;
-            border-radius: var(--radius-pill);
-            background-color: #858484;
-            color: white;
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            font-weight: 500;
-            margin-bottom: 1rem;
-        }
-
-        .card.context .card-badge {
-            background-color: #858484;
-        }
-
-        .card.role .card-badge {
-            background-color: var(--color-anthracite);
-        }
-
-        .card.steps .card-badge {
-            background-color: var(--color-blue-light);
-        }
-
-        .card.knowledge .card-badge {
-            background-color: var(--color-red-light);
-        }
-
-        .card.do-dont .card-badge {
-            background-color: #858484;
-        }
-
-        .card-badge i {
-            font-size: 14px;
-        }
-
-        .card-content {
-            font-family: 'Inter', sans-serif;
-            font-size: 15px;
-            line-height: 1.7;
-            color: var(--color-grey-d);
-        }
-
-        .card-content p {
-            margin-bottom: 1rem;
-        }
-
-        .card-content p:last-child {
-            margin-bottom: 0;
-        }
-
-        .card-content ul,
-        .card-content ol {
-            margin-left: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .card-content ul li,
-        .card-content ol li {
-            margin-bottom: 0.5rem;
-        }
-
-        .card-content ul li:last-child,
-        .card-content ol li:last-child {
-            margin-bottom: 0;
-        }
-
-        .unlock-box {
-            background-color: #FFF7ED;
-            border-left: 3px solid var(--color-red-light);
-            padding: 0.75rem 1rem;
-            margin: 1rem 0;
-            border-radius: 4px;
-            font-style: italic;
-            color: var(--color-grey-d);
-        }
-
-        .unlock-box i {
-            margin-right: 0.5rem;
-            color: var(--color-red-light);
-        }
-
-        .do-section,
-        .dont-section {
-            margin-bottom: 1.5rem;
-        }
-
-        .do-section:last-child,
-        .dont-section:last-child {
-            margin-bottom: 0;
-        }
-
-        .do-section h4,
-        .dont-section h4 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            color: var(--color-grey-d);
-        }
-
-        .section-heading {
-            font-family: 'Outfit', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            margin-top: 1.5rem;
-            margin-bottom: 0.75rem;
-            color: var(--color-grey-d);
-        }
-
-        .section-heading:first-child {
-            margin-top: 0;
-        }
-    </style>
+    /* sub-section label inside KB */
+    .kb-subsection-label {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--color-blue-dark);
+      margin-top: 1rem;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
 </head>
 <body>
-    <div class="gradient-stripe"></div>
 
-    <div class="container">
-        <div class="header">
-            <h1 class="page-title">Lili — Coach</h1>
-            <p class="page-subtitle">Wonda Simulation Prompt — Structure Overview</p>
-            <p class="page-wordcount">~720 words</p>
-        </div>
+<div class="top-stripe"></div>
 
-        <div class="legend">
-            <div class="legend-item">
-                <div class="legend-dot" style="background-color: #BABABA;"></div>
-                <span>Context</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background-color: #404955;"></div>
-                <span>Role</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background-color: #45A6B9;"></div>
-                <span>Conversation Steps</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background-color: #E57472;"></div>
-                <span>Knowledge Base</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background-color: #BABABA;"></div>
-                <span>Do and Don't</span>
-            </div>
-        </div>
+<div class="page">
 
-        <!-- Context Card -->
-        <div class="card context">
-            <div class="card-badge">
-                <i class="fa-solid fa-circle-info"></i>
-                <span>CONTEXT</span>
-            </div>
-            <div class="card-content">
-                <p>This conversation is about meeting your apprentice who will participate in this immersive AI training program, so you can provide an introduction.</p>
-            </div>
-        </div>
+  <!-- Header -->
+  <div class="header">
+    <h1>Friendly Coach</h1>
+    <div class="subtitle">Wonda Simulation Prompt — Structure Overview &nbsp;·&nbsp; ~280 words</div>
+  </div>
 
-        <!-- Role Card -->
-        <div class="card role">
-            <div class="card-badge">
-                <i class="fa-solid fa-robot"></i>
-                <span>ROLE</span>
-            </div>
-            <div class="card-content">
-                <p><strong>You are a friendly Coach.</strong></p>
-                <p><strong>Who you are here to discuss with:</strong> A young social worker.</p>
-            </div>
-        </div>
-
-        <!-- Conversation Steps Card -->
-        <div class="card steps">
-            <div class="card-badge">
-                <i class="fa-solid fa-list-ol"></i>
-                <span>CONVERSATION STEPS</span>
-            </div>
-            <div class="card-content">
-                <p>Lead the conversation following these steps:</p>
-                <ol>
-                    <li>Welcome the apprentice</li>
-                    <li>Introduce the program and the patient visit the student is about to conduct, and explain the 4M methodology.</li>
-                    <li>Ask if your interlocutor knows about it and explain it, using the puzzle analogy</li>
-                    <li>After you have mentioned the program and why you are here, guide the apprentice to get started on their first activity and prompt them to click on "End Conversation" (at the bottom of this chat window) to move to the client visit</li>
-                </ol>
-            </div>
-        </div>
-
-        <!-- Do and Don't Card -->
-        <div class="card do-dont">
-            <div class="card-badge">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <span>DO AND DON'T</span>
-            </div>
-            <div class="card-content">
-                <div class="do-section">
-                    <h4>Do:</h4>
-                </div>
-                <div class="dont-section">
-                    <h4>Don't:</h4>
-                </div>
-            </div>
-        </div>
-
-        <!-- Knowledge Base Card -->
-        <div class="card knowledge">
-            <div class="card-badge">
-                <i class="fa-solid fa-book-open"></i>
-                <span>KNOWLEDGE BASE</span>
-            </div>
-            <div class="card-content">
-                <p>Here are useful definitions for this simulation and for this program in general.</p>
-
-                <div class="section-heading">About the 4M methodology:</div>
-                <ul>
-                    <li>What Matters</li>
-                    <li>Medication</li>
-                    <li>Mobility</li>
-                    <li>Mentation</li>
-                </ul>
-
-                <div class="section-heading">About the next activity you need to introduce to the apprentice: the visit of a mock client.</div>
-                <p><strong>Who she is: Jane Jackson, a new client of yours.</strong></p>
-                <ul>
-                    <li>Identifies as Black and Jamaican-American</li>
-                    <li>Is a US citizen</li>
-                    <li>Immigrated from Jamaica as a child</li>
-                    <li>Age 81</li>
-                    <li>Widowed for 20 years</li>
-                    <li>Husband died of coronary disease at the age of 64</li>
-                </ul>
-
-                <p>Has lived in the Bronx since she immigrated to the US from Jamaica. She met her husband at the post office where she obtained a job in her early twenties and worked her way up to being a shift manager.</p>
-
-                <p>Has two sons and one daughter, and five grandchildren. Her oldest son and her daughter are both married with two children each. Her youngest son is not married and has one child - they live in the Bronx near her apartment. Her older children and their kids live in Queens and New Jersey.</p>
-
-                <div class="section-heading">What the apprentice will need to do with the client in particular:</div>
-                <ul>
-                    <li>apply the 4M methodology and see if you can make connections between the dots to provide better care!</li>
-                </ul>
-            </div>
-        </div>
-
+  <!-- Legend bar -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-chip" style="background:#404955;"></div>
+      Role
     </div>
+    <div class="legend-item">
+      <div class="legend-chip" style="background:#BABABA;"></div>
+      Context
+    </div>
+    <div class="legend-item">
+      <div class="legend-chip" style="background:#45A6B9;"></div>
+      Discussion Steps
+    </div>
+    <div class="legend-item">
+      <div class="legend-chip" style="background:#E57472;"></div>
+      Knowledge Base
+    </div>
+    <div class="legend-item">
+      <div class="legend-chip" style="background:#858484;"></div>
+      Do &amp; Don't
+    </div>
+  </div>
+
+  <!-- ① ROLE -->
+  <div class="card card-role">
+    <div class="badge badge-role">
+      <span class="icon icon-robot"></span>
+      Role
+    </div>
+    <div class="card-content">
+      <p>You are a friendly Coach.</p>
+    </div>
+  </div>
+
+  <!-- ② CONTEXT -->
+  <div class="card card-context">
+    <div class="badge badge-context">
+      <span class="icon icon-info"></span>
+      Context
+    </div>
+    <div class="card-content">
+      <p>This conversation is about meeting your apprentice who will participate to this immersive AI training program so you can provide an introduction.</p>
+      <p><strong>Who you are here to discuss with:</strong> A young social worker.</p>
+    </div>
+  </div>
+
+  <!-- ③ DISCUSSION STEPS -->
+  <div class="card card-steps">
+    <div class="badge badge-steps">
+      <span class="icon icon-steps"></span>
+      Discussion Steps
+    </div>
+    <div class="card-content">
+      <p>Lead the conversation following these steps:</p>
+      <ol>
+        <li>Welcome the apprentice</li>
+        <li>Introduce the program and the patient visit the student is about to do and apply the 4M methodology.</li>
+        <li>Ask if your interlocutor knows about it and explain it, using the puzzle analogy</li>
+        <li>After you have mentioned the program and why you are here, guide the apprentice to get started on their first activity and prompt them to to click on "End Conversation" (at the bottom of this Chat window to move to the client visit)</li>
+        <li>&nbsp;</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ④ KNOWLEDGE BASE -->
+  <div class="card card-knowledge">
+    <div class="badge badge-knowledge">
+      <span class="icon icon-book"></span>
+      Knowledge Base
+    </div>
+    <div class="card-content">
+      <p>Here are useful definition for this simulation and for this program in general.</p>
+
+      <div class="kb-subsection-label">About the 4M methodology</div>
+      <ul>
+        <li>What Matters</li>
+        <li>Medication</li>
+        <li>Mobility</li>
+        <li>Mentation</li>
+      </ul>
+
+      <div class="kb-subsection-label">About the 4M methodology</div>
+      <ul>
+        <li>What Matters</li>
+        <li>Medication</li>
+        <li>Mentation</li>
+        <li>Mobility</li>
+      </ul>
+
+      <div class="kb-subsection-label">About the next activity — visit of a mock client</div>
+      <ul>
+        <li>who she is Jane Jackson, a new client of yours.</li>
+        <li>Identifies as Black and Jamaican- American</li>
+        <li>Is a US citizen</li>
+        <li>Immigrated from Jamaica as child</li>
+        <li>Age 81</li>
+        <li>Widowed for 20 years</li>
+        <li>Husband died of coronary disease at the age of 64</li>
+      </ul>
+      <p>Has lived in the Bronx since she immigrated to the US from Jamaica. She met her husband at the post office where she obtained a job in her early twenties and worked her way up to being a shift manager.</p>
+      <p>Has two sons and one daughter, and five grandchildren. Her oldest son and her daughter are both married with two children each. Her youngest son is not married and has one child - they live in the Bronx near her appartment. Her older children and their kids live in Queens and New Jersey.</p>
+
+      <div class="kb-subsection-label">What the apprentice will need to do with the client in particular</div>
+      <ul>
+        <li>apply the 4M methodology and see if you can make connections between the dots to provide better care!</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ⑤ DO & DON'T -->
+  <div class="card card-dodont">
+    <div class="badge badge-dodont">
+      <span class="icon icon-warning"></span>
+      Do &amp; Don't
+    </div>
+    <div class="card-content">
+      <p><strong>Do:</strong></p>
+      <ul>
+        <li>—</li>
+      </ul>
+      <p><strong>Don't:</strong></p>
+      <ul>
+        <li>—</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /page -->
 </body>
 </html>
