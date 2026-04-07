@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lili — Coach</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-blue-light: #45A6B9;
+            --color-blue: #247E8D;
+            --color-blue-dark: #195D67;
+            --color-red-light: #E57472;
+            --color-creme: #F6F6F6;
+            --color-anthracite: #404955;
+            --color-grey-xl: #EEEEEE;
+            --color-grey-l: #BABABA;
+            --color-grey-m: #858484;
+            --color-grey-d: #424242;
+            --radius-md: 8px;
+            --radius-pill: 9999px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+        }
+
+        body {
+            background-color: var(--color-creme);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-grey-d);
+        }
+
+        .gradient-stripe {
+            height: 6px;
+            background: linear-gradient(135deg, #45A6B9 0%, #E57472 100%);
+            width: 100%;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-blue-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-grey-m);
+            margin-bottom: 0.25rem;
+        }
+
+        .page-wordcount {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--color-grey-m);
+        }
+
+        .legend {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-grey-xl);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-grey-d);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius-md);
+            border-left: 4px solid;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Context card */
+        .card.context {
+            border-left-color: var(--color-grey-l);
+            background-color: var(--color-grey-xl);
+        }
+
+        /* Role card */
+        .card.role {
+            border-left-color: var(--color-anthracite);
+            background-color: #ECEEF0;
+        }
+
+        /* Conversation Steps card */
+        .card.steps {
+            border-left-color: var(--color-blue-light);
+            background-color: #EBF7F9;
+        }
+
+        /* Knowledge Base card */
+        .card.knowledge {
+            border-left-color: var(--color-red-light);
+            background-color: #FDF1F1;
+        }
+
+        /* Do and Don't card */
+        .card.do-dont {
+            border-left-color: var(--color-grey-l);
+            background-color: var(--color-creme);
+        }
+
+        .card-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: var(--radius-pill);
+            background-color: #858484;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .card.context .card-badge {
+            background-color: #858484;
+        }
+
+        .card.role .card-badge {
+            background-color: var(--color-anthracite);
+        }
+
+        .card.steps .card-badge {
+            background-color: var(--color-blue-light);
+        }
+
+        .card.knowledge .card-badge {
+            background-color: var(--color-red-light);
+        }
+
+        .card.do-dont .card-badge {
+            background-color: #858484;
+        }
+
+        .card-badge i {
+            font-size: 14px;
+        }
+
+        .card-content {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--color-grey-d);
+        }
+
+        .card-content p {
+            margin-bottom: 1rem;
+        }
+
+        .card-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-content ul,
+        .card-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-content ul li,
+        .card-content ol li {
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content ul li:last-child,
+        .card-content ol li:last-child {
+            margin-bottom: 0;
+        }
+
+        .unlock-box {
+            background-color: #FFF7ED;
+            border-left: 3px solid var(--color-red-light);
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-style: italic;
+            color: var(--color-grey-d);
+        }
+
+        .unlock-box i {
+            margin-right: 0.5rem;
+            color: var(--color-red-light);
+        }
+
+        .do-section,
+        .dont-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .do-section:last-child,
+        .dont-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .do-section h4,
+        .dont-section h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--color-grey-d);
+        }
+
+        .section-heading {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-grey-d);
+        }
+
+        .section-heading:first-child {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-stripe"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="page-title">Lili — Coach</h1>
+            <p class="page-subtitle">Wonda Simulation Prompt — Structure Overview</p>
+            <p class="page-wordcount">~720 words</p>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot" style="background-color: #BABABA;"></div>
+                <span>Context</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background-color: #404955;"></div>
+                <span>Role</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background-color: #45A6B9;"></div>
+                <span>Conversation Steps</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background-color: #E57472;"></div>
+                <span>Knowledge Base</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background-color: #BABABA;"></div>
+                <span>Do and Don't</span>
+            </div>
+        </div>
+
+        <!-- Context Card -->
+        <div class="card context">
+            <div class="card-badge">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>CONTEXT</span>
+            </div>
+            <div class="card-content">
+                <p>This conversation is about meeting your apprentice who will participate in this immersive AI training program, so you can provide an introduction.</p>
+            </div>
+        </div>
+
+        <!-- Role Card -->
+        <div class="card role">
+            <div class="card-badge">
+                <i class="fa-solid fa-robot"></i>
+                <span>ROLE</span>
+            </div>
+            <div class="card-content">
+                <p><strong>You are a friendly Coach.</strong></p>
+                <p><strong>Who you are here to discuss with:</strong> A young social worker.</p>
+            </div>
+        </div>
+
+        <!-- Conversation Steps Card -->
+        <div class="card steps">
+            <div class="card-badge">
+                <i class="fa-solid fa-list-ol"></i>
+                <span>CONVERSATION STEPS</span>
+            </div>
+            <div class="card-content">
+                <p>Lead the conversation following these steps:</p>
+                <ol>
+                    <li>Welcome the apprentice</li>
+                    <li>Introduce the program and the patient visit the student is about to conduct, and explain the 4M methodology.</li>
+                    <li>Ask if your interlocutor knows about it and explain it, using the puzzle analogy</li>
+                    <li>After you have mentioned the program and why you are here, guide the apprentice to get started on their first activity and prompt them to click on "End Conversation" (at the bottom of this chat window) to move to the client visit</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Do and Don't Card -->
+        <div class="card do-dont">
+            <div class="card-badge">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>DO AND DON'T</span>
+            </div>
+            <div class="card-content">
+                <div class="do-section">
+                    <h4>Do:</h4>
+                </div>
+                <div class="dont-section">
+                    <h4>Don't:</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Knowledge Base Card -->
+        <div class="card knowledge">
+            <div class="card-badge">
+                <i class="fa-solid fa-book-open"></i>
+                <span>KNOWLEDGE BASE</span>
+            </div>
+            <div class="card-content">
+                <p>Here are useful definitions for this simulation and for this program in general.</p>
+
+                <div class="section-heading">About the 4M methodology:</div>
+                <ul>
+                    <li>What Matters</li>
+                    <li>Medication</li>
+                    <li>Mobility</li>
+                    <li>Mentation</li>
+                </ul>
+
+                <div class="section-heading">About the next activity you need to introduce to the apprentice: the visit of a mock client.</div>
+                <p><strong>Who she is: Jane Jackson, a new client of yours.</strong></p>
+                <ul>
+                    <li>Identifies as Black and Jamaican-American</li>
+                    <li>Is a US citizen</li>
+                    <li>Immigrated from Jamaica as a child</li>
+                    <li>Age 81</li>
+                    <li>Widowed for 20 years</li>
+                    <li>Husband died of coronary disease at the age of 64</li>
+                </ul>
+
+                <p>Has lived in the Bronx since she immigrated to the US from Jamaica. She met her husband at the post office where she obtained a job in her early twenties and worked her way up to being a shift manager.</p>
+
+                <p>Has two sons and one daughter, and five grandchildren. Her oldest son and her daughter are both married with two children each. Her youngest son is not married and has one child - they live in the Bronx near her apartment. Her older children and their kids live in Queens and New Jersey.</p>
+
+                <div class="section-heading">What the apprentice will need to do with the client in particular:</div>
+                <ul>
+                    <li>apply the 4M methodology and see if you can make connections between the dots to provide better care!</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

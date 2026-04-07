@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment Criteria</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #F6F6F6;
+      font-family: Inter, sans-serif;
+      color: #424242;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Header gradient stripe */
+    .gradient-stripe {
+      height: 6px;
+      background: linear-gradient(135deg, #45A6B9 0%, #E57472 100%);
+      margin-bottom: 2rem;
+    }
+
+    /* Page title and subtitle */
+    .page-header {
+      margin-bottom: 2rem;
+    }
+
+    .page-title {
+      font-family: Outfit, sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #195D67;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      color: #858484;
+      font-weight: 400;
+    }
+
+    /* Legend bar */
+    .legend {
+      display: none;
+    }
+
+    /* Category cards */
+    .card {
+      background-color: #F6F6F6;
+      border-left: 4px solid;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .card.general {
+      border-left-color: #424242;
+      background-color: #F0F0F0;
+    }
+
+    .card.assessment-criteria {
+      border-left-color: #247E8D;
+      background-color: #FFFFFF;
+    }
+
+    /* Card badge/pill */
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: white;
+      color: #424242;
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      border: 1.5px solid #424242;
+    }
+
+    .card.assessment-criteria .card-badge {
+      background-color: white;
+      color: #247E8D;
+      border-color: #247E8D;
+    }
+
+    .card.assessment-criteria .card-badge i {
+      color: #247E8D;
+    }
+
+    .card-badge i {
+      font-size: 14px;
+    }
+
+    .card.general .card-badge {
+      color: #424242;
+      border-color: #424242;
+    }
+
+    .card.general .card-badge i {
+      color: #424242;
+    }
+
+    /* Card content */
+    .card-content {
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Criteria number and title */
+    .criterion {
+      margin-bottom: 1.5rem;
+    }
+
+    .criterion-title {
+      font-family: Outfit, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #195D67;
+      margin-bottom: 0.8rem;
+    }
+
+    .criterion-title .criterion-number {
+      color: #247E8D;
+    }
+
+    .criterion-title .criterion-name {
+      color: #195D67;
+    }
+
+    .criterion-title .criterion-question {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      font-family: Inter, sans-serif;
+      color: #858484;
+      margin-top: 0.2rem;
+    }
+
+    /* High Performance sub-box */
+    .high-performance {
+      background-color: #EAF4F6;
+      border-left: 3px solid #247E8D;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+    }
+
+    .performance-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: #247E8D;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+
+    .performance-label i {
+      font-size: 12px;
+    }
+
+    .high-performance ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .high-performance li {
+      margin-bottom: 0.4rem;
+      padding-left: 1.5rem;
+      position: relative;
+      color: #424242;
+    }
+
+    .high-performance li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #247E8D;
+      font-weight: bold;
+    }
+
+    /* Minimal Score sub-box */
+    .minimal-score {
+      background-color: #F5F5F5;
+      border-left: 3px solid #BABABA;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .minimal-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: #858484;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+
+    .minimal-label i {
+      font-size: 12px;
+    }
+
+    .minimal-score ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .minimal-score li {
+      margin-bottom: 0.4rem;
+      padding-left: 1.5rem;
+      position: relative;
+      color: #424242;
+    }
+
+    .minimal-score li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #858484;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="gradient-stripe"></div>
+
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">Assessment Criteria</h1>
+      <p class="page-subtitle">Wonda Simulation Prompt — Structure Overview</p>
+    </div>
+
+    <!-- Legend bar -->
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #424242;"></div>
+        <span class="legend-label">General</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #247E8D;"></div>
+        <span class="legend-label">Assessment Criteria</span>
+      </div>
+    </div>
+
+    <!-- General Card -->
+    <div class="card general">
+      <div class="card-badge">
+
+        <span>GENERAL</span>
+      </div>
+      <div class="card-content">
+        <p>Assessment Criteria - Sample Prompt (6 Criteria - 500 words)</p>
+      </div>
+    </div>
+
+    <!-- Assessment Criteria Card -->
+    <div class="card assessment-criteria">
+      <div class="card-badge">
+
+        <span>ASSESSMENT CRITERIA</span>
+      </div>
+      <div class="card-content">
+
+        <!-- Criterion 1 -->
+        <div class="criterion">
+          <div class="criterion-title"><span class="criterion-number">1.</span> <span class="criterion-name">What Matters</span><span class="criterion-question">Did the trainee effectively elicit and center the patient's top priority?</span></div>
+
+
+          <div class="high-performance">
+            <div class="performance-label">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>High Performance</span>
+            </div>
+            <ul>
+              <li>Asked open-ended questions (e.g., "What do you look forward to on Thursday mornings?")</li>
+              <li>Identified the patient's specific goal (e.g., "choir at 9 am")</li>
+              <li>Repeated or reflected it back to the patient to confirm understanding</li>
+            </ul>
+          </div>
+
+          <div class="minimal-score">
+            <div class="minimal-label">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>Minimal Score</span>
+            </div>
+            <ul>
+              <li>Did not ask about the patient's priorities</li>
+              <li>Made assumptions or referenced vague/generic activities (e.g., "social engagement") without patient input</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Criterion 2 -->
+        <div class="criterion">
+          <div class="criterion-title"><span class="criterion-number">2.</span> <span class="criterion-name">Medication</span><span class="criterion-question">Did the trainee review the patient's medications for timing and side effects?</span></div>
+
+          <div class="high-performance">
+            <div class="performance-label">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>High Performance</span>
+            </div>
+            <ul>
+              <li>Reviewed each blood pressure medication individually</li>
+              <li>Asked targeted questions about side effects (e.g., dizziness after dosing)</li>
+              <li>Noted specific medication impacts (e.g., sedating effect of the beta-blocker)</li>
+            </ul>
+          </div>
+
+          <div class="minimal-score">
+            <div class="minimal-label">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>Minimal Score</span>
+            </div>
+            <ul>
+              <li>Merely listed medications or confirmed adherence</li>
+              <li>Did not explore timing or potential side effects</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Criterion 3 -->
+        <div class="criterion">
+          <div class="criterion-title"><span class="criterion-number">3.</span> <span class="criterion-name">Mentation</span><span class="criterion-question">Did the trainee appropriately screen for mood and cognition?</span></div>
+
+          <div class="high-performance">
+            <div class="performance-label">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>High Performance</span>
+            </div>
+            <ul>
+              <li>Asked targeted questions related to mood and cognition (e.g., energy levels, mental fog)</li>
+              <li>Linked cognitive or emotional state to the patient's stated goal, even in the absence of clear signs of depression</li>
+            </ul>
+          </div>
+
+          <div class="minimal-score">
+            <div class="minimal-label">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>Minimal Score</span>
+            </div>
+            <ul>
+              <li>Only asked general questions (e.g., "How are you feeling?") without any meaningful follow-up or exploration</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Criterion 4 -->
+        <div class="criterion">
+          <div class="criterion-title"><span class="criterion-number">4.</span> <span class="criterion-name">Mobility</span><span class="criterion-question">Did the trainee assess movement barriers in relation to medications and goals?</span></div>
+
+          <div class="high-performance">
+            <div class="performance-label">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>High Performance</span>
+            </div>
+            <ul>
+              <li>Identified specific movement challenges (e.g., morning grogginess, stiffness, fear of leaving the house)</li>
+              <li>Explored how these barriers might be linked to medication timing or interfere with the patient's stated goals</li>
+              <li>Asked follow-up questions to clarify and connect insights</li>
+            </ul>
+          </div>
+
+          <div class="minimal-score">
+            <div class="minimal-label">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>Minimal Score</span>
+            </div>
+            <ul>
+              <li>Only asked general questions about mobility (e.g., "How are you moving around?")</li>
+              <li>Did not follow up or explore connections to medications or patient priorities</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Criterion 5 -->
+        <div class="criterion">
+          <div class="criterion-title"><span class="criterion-number">5.</span> <span class="criterion-name">Connecting the Dots</span><span class="criterion-question">How many cross-domain (4M) connections did the trainee make?</span></div>
+
+          <div class="high-performance">
+            <div class="performance-label">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>High Performance</span>
+            </div>
+            <ul>
+              <li>Demonstrated clear integration across at least one pair of 4Ms domains (e.g., "What Matters ↔ Medication," "Medication ↔ Mobility," "Mobility ↔ Mentation," "Mentation ↔ What Matters")</li>
+              <li>Showed a systems-thinking approach by linking domains to support patient goals</li>
+              <li>Example: "Because your beta-blocker at 7 am makes you groggy at nine am—just when choir matters most—we can shift that dose and ask your physician about adjusting it."</li>
+            </ul>
+          </div>
+
+          <div class="minimal-score">
+            <div class="minimal-label">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>Minimal Score</span>
+            </div>
+            <ul>
+              <li>Treated each 4M domain separately with no connections between them</li>
+              <li>Missed opportunities to show how domains influence each other</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Criterion 6 -->
+        <div class="criterion">
+          <div class="criterion-title"><span class="criterion-number">6.</span> <span class="criterion-name">Potential Impact</span><span class="criterion-question">How strong and concrete was the trainee's final care plan?</span></div>
+
+          <div class="high-performance">
+            <div class="performance-label">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>High Performance</span>
+            </div>
+            <ul>
+              <li>Proposed clear, actionable steps (e.g., switching to an evening dose, introducing a "rise-slow" routine)</li>
+              <li>Included a follow-up plan tied to the patient's goal (e.g., confirming attendance at choir)</li>
+              <li>Plan was specific, feasible, and centered on the patient's values and ownership</li>
+            </ul>
+          </div>
+
+          <div class="minimal-score">
+            <div class="minimal-label">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>Minimal Score</span>
+            </div>
+            <ul>
+              <li>Offered vague or minimal recommendations</li>
+              <li>Lacked actionable next steps or patient-centered focus</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
